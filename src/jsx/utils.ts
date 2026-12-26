@@ -8,6 +8,11 @@ const normalizeElementKeyMap: Map<string, string> = new Map([
   ['noModule', 'nomodule'],
   ['formAction', 'formaction'],
 ])
+
+/**
+ * @ensures names: implies(key === 'className', result === 'class') && implies(key === 'htmlFor', result === 'for')
+ * @ensures others: implies(result !== key, key === 'className' || key === 'htmlFor' || key === 'crossOrigin' || key === 'httpEquiv' || key === 'itemProp' || key === 'fetchPriority' || key === 'noModule' || key === 'formAction')
+ */
 export const normalizeIntrinsicElementKey = (key: string): string =>
   normalizeElementKeyMap.get(key) || key
 

@@ -156,6 +156,10 @@ const toAttributeName = (element: SupportedElement, key: string): string =>
     ? key.replace(/([A-Z])/g, '-$1').toLowerCase()
     : key
 
+/**
+ * @ensures none: implies(value === null || value === undefined || value === false, result === null)
+ * @ensures kept: implies(value !== null && value !== undefined && value !== false, Object.is(result, value))
+ */
 const normalizeFormValue = (value: Props['value']) =>
   value === null || value === undefined || value === false ? null : value
 
