@@ -1,3 +1,4 @@
+import type { int } from '@rattlescript/core'
 import type { Context } from '../../context'
 import { parseAccept } from '../../utils/accept'
 import type { AcceptHeader } from '../../utils/headers'
@@ -18,6 +19,11 @@ export interface acceptsOptions extends acceptsConfig {
   match?: (accepts: Accept[], config: acceptsConfig) => string
 }
 
+/**
+ * @ensures same: implies(acceptType === supportedType, result)
+ * @ensures any: implies((acceptType.toLowerCase() === '*' || acceptType.toLowerCase() === '*\/*') && supportedType.toLowerCase() !== acceptType.toLowerCase(), !result)
+ * @ensures exact: implies(!acceptType.toLowerCase().endsWith('/*'), result === (acceptType.toLowerCase() === supportedType.toLowerCase()))
+ */
 const matchType = (acceptType: string, supportedType: string): boolean => {
   // Media types and language tags are both case-insensitive (RFC 9110 §8.3.1,
   // RFC 4647 §2.1), so compare them case-folded. `defaultMatch` returns the
@@ -39,7 +45,12 @@ const matchType = (acceptType: string, supportedType: string): boolean => {
   return false
 }
 
-const getSpecificity = (type: string): number => {
+/**
+ * @ensures any: implies(type === '*' || type === '*\/*', result === 1)
+ * @ensures subtype: implies(type.endsWith('/*') && type !== '*\/*', result === 2)
+ * @ensures exact: implies(type !== '*' && !type.endsWith('/*'), result === 3)
+ */
+const getSpecificity = (type: string): int => {
   if (type === '*/*' || type === '*') {
     return 1
   }

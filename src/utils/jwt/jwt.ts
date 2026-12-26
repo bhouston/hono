@@ -42,6 +42,9 @@ export interface TokenHeader {
 }
 
 // `typ` is a media type, so it is case-insensitive and `application/` may be omitted (RFC 7515 4.1.9)
+/**
+ * @ensures typ.toLowerCase().endsWith(result)
+ */
 const normalizeTyp = (typ: string): string => typ.toLowerCase().replace(/^application\//, '')
 
 const isTyp = (value: unknown, expected: string | string[]): boolean =>

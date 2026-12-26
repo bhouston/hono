@@ -132,6 +132,10 @@ interface SetMetric {
 }
 
 // desc is a quoted-string, so `"` and `\` inside it must be escaped
+/**
+ * @ensures quotes: result.startsWith('"') && result.endsWith('"') && result.length >= 2
+ * @ensures plain: implies(!s.includes('"') && !s.includes('\\'), result === '"' + s + '"')
+ */
 const quote = (s: string) => `"${s.replace(/[\\"]/g, '\\$&')}"`
 
 /**

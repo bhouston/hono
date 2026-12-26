@@ -32,6 +32,11 @@ type MethodOverrideOptions = {
 
 const DEFAULT_METHOD_FORM_NAME = '_method'
 
+/**
+ * @ensures known: implies(method === 'GET' || method === 'HEAD' || method === 'get' || method === 'head', result)
+ * @ensures other: implies(method.length !== 3 && method.length !== 4, !result)
+ * @ensures post: implies(method === 'POST' || method === 'PUT', !result)
+ */
 const isBodylessMethod = (method: string) => /^(?:GET|HEAD)$/i.test(method)
 
 const withoutBodyHeaders = (headers: Headers) => {

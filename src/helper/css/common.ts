@@ -49,14 +49,26 @@ const toHash = (str: string): string => {
   return 'css-' + out
 }
 
+/**
+ * @ensures space: !result.includes(' ')
+ * @ensures empty: implies(label === '', result === '')
+ */
 const normalizeLabel = (label: string): string => {
   return label.trim().replace(/\s+/g, '-')
 }
 
+/**
+ * @ensures empty: implies(name === '', !result)
+ * @ensures space: implies(name.includes(' '), !result)
+ * @ensures tag: implies(name.includes('<') || name.includes('{') || name.includes('}'), !result)
+ */
 const isValidClassName = (name: string): boolean => /^-?[_a-zA-Z][_a-zA-Z0-9-]*$/.test(name)
 
 // `<`, `{`, `}` never appear in valid class names but can break out of a <style> element
 // or inject a CSS rule when an external cx() class name is used as a selector.
+/**
+ * @ensures result === (name.includes('<') || name.includes('{') || name.includes('}'))
+ */
 const hasUnsafeSelectorChar = (name: string): boolean => /[<{}]/.test(name)
 
 // CSS-wide keywords that are invalid as @keyframes names per the spec
@@ -69,6 +81,11 @@ const RESERVED_KEYFRAME_NAMES = new Set([
   'revert-layer',
   'unset',
 ])
+/**
+ * @ensures reserved: implies(name === 'none' || name === 'default' || name === 'inherit' || name === 'initial' || name === 'revert' || name === 'revert-layer' || name === 'unset', !result)
+ * @ensures case: implies(name === 'NONE' || name === 'Default', !result)
+ * @ensures class: implies(name === '' || name.includes(' '), !result)
+ */
 const isValidKeyframeName = (name: string): boolean =>
   isValidClassName(name) && !RESERVED_KEYFRAME_NAMES.has(name.toLowerCase())
 
