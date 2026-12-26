@@ -25,6 +25,11 @@ const jsonRegex = /^application\/([\w.-]+\+)?json$/i
 // Decide by the media type alone, like `parseBody()`, so that the two can never disagree on a body
 const getMediaType = (contentType: string | undefined): string =>
   contentType ? contentType.split(';')[0].trim().toLowerCase() : ''
+
+/**
+ * @ensures missing: implies(contentType === undefined || contentType === '', !result)
+ * @ensures form: implies(contentType === 'multipart/form-data' || contentType === 'application/x-www-form-urlencoded', result)
+ */
 export const isFormContentType = (contentType: string | undefined): boolean => {
   const mediaType = getMediaType(contentType)
   return mediaType === 'multipart/form-data' || mediaType === 'application/x-www-form-urlencoded'

@@ -8,8 +8,18 @@ import type { ClientResponse, FilterClientResponseByStatusCode, ObjectType } fro
 
 export { DetailedError }
 
+/**
+ * @requires base !== '' && !base.startsWith('/')
+ * @ensures separator: result.includes('/')
+ * @ensures joined: implies(!base.endsWith('/') && !path.startsWith('/'), result === base + '/' + path)
+ */
 export const mergePath = (base: string, path: string) => {
   let end = base.length
+  /**
+   * @invariant 1 <= end && end <= base.length
+   * @invariant implies(!base.endsWith('/'), end === base.length)
+   * @decreases end
+   */
   while (base[end - 1] === '/') {
     end--
   }
@@ -55,6 +65,10 @@ export const buildSearchParams = (query: Record<string, string | string[]>) => {
   return searchParams
 }
 
+/**
+ * @ensures ws: implies(protocol === 'ws' && urlString.startsWith('http'), result === 'ws' + urlString.slice(4))
+ * @ensures other: implies(!urlString.startsWith('http') && !urlString.startsWith('ws'), result === urlString)
+ */
 export const replaceUrlProtocol = (urlString: string, protocol: 'ws' | 'http') => {
   switch (protocol) {
     case 'ws':

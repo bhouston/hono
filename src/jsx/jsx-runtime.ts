@@ -44,4 +44,7 @@ export const jsxAttr = (
   return buffer.length === 1 ? raw(buffer[0]) : stringBufferToString(buffer, undefined)
 }
 
+/**
+ * @ensures unchanged: result === value
+ */
 export const jsxEscape = (value: string) => value

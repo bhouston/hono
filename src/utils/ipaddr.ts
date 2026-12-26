@@ -3,6 +3,7 @@
  * @module
  */
 
+import type { int } from '@rattlescript/core'
 import type { AddressType } from '../helper/conninfo'
 
 /**
@@ -126,7 +127,14 @@ const parseIPv4ToBinary = (
   return result
 }
 
-const parseIPv6HexCode = (code: number): number => {
+/**
+ * @ensures range: -1 <= result && result <= 15
+ * @ensures digit: implies(48 <= code && code <= 57, result === code - 48)
+ * @ensures upper: implies(65 <= code && code <= 70, result === code - 55)
+ * @ensures lower: implies(97 <= code && code <= 102, result === code - 87)
+ * @ensures other: implies(result === -1, !(48 <= code && code <= 57) && !(65 <= code && code <= 70) && !(97 <= code && code <= 102))
+ */
+const parseIPv6HexCode = (code: int): int => {
   if (code >= CHAR_CODE_0 && code <= CHAR_CODE_9) {
     return code - CHAR_CODE_0
   }
@@ -139,6 +147,9 @@ const parseIPv6HexCode = (code: number): number => {
   return -1
 }
 
+/**
+ * @ensures range: result === (0xfe800000000000000000000000000000n <= ipv6binary && ipv6binary <= 0xfebfffffffffffffffffffffffffffffn)
+ */
 const isIPv6LinkLocal = (ipv6binary: bigint): boolean => ipv6binary >> 118n === 0x3fan
 
 /**
@@ -310,6 +321,7 @@ export const convertIPv4BinaryToString = (ipV4: bigint): string => {
  * Check if a binary IPv6 address is an IPv4-mapped IPv6 address (::ffff:x.x.x.x)
  * @param ipv6binary binary IPv6 Address
  * @return true if the address is an IPv4-mapped IPv6 address
+ * @ensures range: result === (0xffff00000000n <= ipv6binary && ipv6binary <= 0xffffffffffffn)
  */
 export const isIPv4MappedIPv6 = (ipv6binary: bigint): boolean => ipv6binary >> 32n === 0xffffn
 

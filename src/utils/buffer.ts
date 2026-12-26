@@ -26,11 +26,19 @@ export const equal = (a: ArrayBuffer, b: ArrayBuffer): boolean => {
   return true
 }
 
+/**
+ * @ensures same: implies(a === b, result)
+ */
 const constantTimeEqualString = (a: string, b: string): boolean => {
   const aLen = a.length
   const bLen = b.length
   const maxLen = Math.max(aLen, bLen)
   let out = aLen ^ bLen
+  /**
+   * @invariant 0 <= i && i <= maxLen
+   * @invariant implies(a === b, out === 0)
+   * @decreases maxLen - i
+   */
   for (let i = 0; i < maxLen; i++) {
     const aChar = i < aLen ? a.charCodeAt(i) : 0
     const bChar = i < bLen ? b.charCodeAt(i) : 0
