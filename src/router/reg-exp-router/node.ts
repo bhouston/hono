@@ -1,3 +1,4 @@
+import type { int } from '@rattlescript/core'
 import { createNullObject } from '../utils'
 
 export const LABEL_REG_EXP_STR = '[^/]+'
@@ -20,8 +21,12 @@ const regExpMetaChars = new Set('.\\+*[^]$()')
  * 2. special pattern (e.g. :label{[0-9]+})
  * 3. common label pattern (e.g. :label)
  * 4. wildcard
+ * @ensures never: result !== 0
+ * @ensures first: implies(a.length === 1 && b.length !== 1, result === -1)
+ * @ensures second: implies(a.length !== 1 && b.length === 1, result === 1)
+ * @ensures single: implies(a.length === 1 && b.length === 1, result === (a < b ? -1 : 1))
  */
-function compareKey(a: string, b: string): number {
+function compareKey(a: string, b: string): int {
   if (a.length === 1) {
     return b.length === 1 ? (a < b ? -1 : 1) : -1
   }

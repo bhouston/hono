@@ -1,13 +1,25 @@
+import type { int } from '@rattlescript/core'
 export interface Accept {
   type: string
   params: Record<string, string>
   q: number
 }
 
-const isWhitespace = (char: number): boolean =>
-  char === 32 || char === 9 || char === 10 || char === 13
+/**
+ * @ensures result === (char === 32 || char === 9 || char === 10 || char === 13)
+ */
+const isWhitespace = (char: int): boolean => char === 32 || char === 9 || char === 10 || char === 13
 
-const consumeWhitespace = (acceptHeader: string, startIndex: number): number => {
+/**
+ * @requires 0 <= startIndex
+ * @ensures start: 0 <= result
+ * @ensures stop: implies(result < acceptHeader.length, !(acceptHeader.charCodeAt(result) === 32 || acceptHeader.charCodeAt(result) === 9 || acceptHeader.charCodeAt(result) === 10 || acceptHeader.charCodeAt(result) === 13))
+ */
+const consumeWhitespace = (acceptHeader: string, startIndex: int): int => {
+  /**
+   * @invariant 0 <= startIndex
+   * @decreases acceptHeader.length - startIndex
+   */
   while (startIndex < acceptHeader.length) {
     if (!isWhitespace(acceptHeader.charCodeAt(startIndex))) {
       break
@@ -17,7 +29,16 @@ const consumeWhitespace = (acceptHeader: string, startIndex: number): number => 
   return startIndex
 }
 
-const ignoreTrailingWhitespace = (acceptHeader: string, startIndex: number): number => {
+/**
+ * @requires 0 <= startIndex && startIndex <= acceptHeader.length
+ * @ensures bounds: 0 <= result && result <= acceptHeader.length
+ * @ensures stop: implies(result > 0, !(acceptHeader.charCodeAt(result - 1) === 32 || acceptHeader.charCodeAt(result - 1) === 9 || acceptHeader.charCodeAt(result - 1) === 10 || acceptHeader.charCodeAt(result - 1) === 13))
+ */
+const ignoreTrailingWhitespace = (acceptHeader: string, startIndex: int): int => {
+  /**
+   * @invariant 0 <= startIndex && startIndex <= acceptHeader.length
+   * @decreases startIndex
+   */
   while (startIndex > 0) {
     if (!isWhitespace(acceptHeader.charCodeAt(startIndex - 1))) {
       break
@@ -43,9 +64,18 @@ const skipInvalidParam = (acceptHeader: string, startIndex: number): [number, bo
   return [startIndex, false]
 }
 
-const skipInvalidAcceptValue = (acceptHeader: string, startIndex: number): number => {
+/**
+ * @requires 0 <= startIndex && acceptHeader.length < 0x7fffffff
+ * @ensures forward: startIndex <= result
+ * @ensures bounds: implies(startIndex <= acceptHeader.length, result <= acceptHeader.length + 1)
+ */
+const skipInvalidAcceptValue = (acceptHeader: string, startIndex: int): int => {
   let i = startIndex
   let inQuotes = false
+  /**
+   * @invariant startIndex <= i && implies(startIndex <= acceptHeader.length, i <= acceptHeader.length + 1)
+   * @decreases acceptHeader.length + 1 - i
+   */
   while (i < acceptHeader.length) {
     const char = acceptHeader.charCodeAt(i)
     if (inQuotes && char === 92) {

@@ -1,10 +1,21 @@
+import type { int } from '@rattlescript/core'
 import type { Context } from '../context'
 import { HTTPException } from '../http-exception'
 import { GET_MATCH_RESULT } from '../request/constants'
 import { getPattern, splitRoutingPath, tryDecode } from './url'
 
-const countTrailingSlashes = (path: string): number => {
+/**
+ * @ensures bounds: 0 <= result && result <= path.length
+ * @ensures slashes: forall(path.length - result, path.length, (i) => path.charCodeAt(i) === 47)
+ * @ensures all: implies(result < path.length, path.charCodeAt(path.length - result - 1) !== 47)
+ */
+const countTrailingSlashes = (path: string): int => {
   let index = path.length
+  /**
+   * @invariant 0 <= index && index <= path.length
+   * @invariant forall(index, path.length, (i) => path.charCodeAt(i) === 47)
+   * @decreases index
+   */
   while (index > 0 && path.charCodeAt(index - 1) === 47) {
     index--
   }

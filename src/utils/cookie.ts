@@ -97,10 +97,18 @@ const relaxedCookieNameRegEx = /^[!#-:<>-[\]-~]+$/
 // (see: https://github.com/golang/go/issues/7243)
 const validCookieValueRegEx = /^[ !#-:<-[\]-~]*$/
 
+/**
+ * @ensures length: result.length <= value.length
+ * @ensures start: implies(result.length > 0, !(result.charCodeAt(0) === 32 || result.charCodeAt(0) === 9))
+ */
 const trimCookieWhitespace = (value: string): string => {
   let start = 0
   let end = value.length
 
+  /**
+   * @invariant 0 <= start && start <= end
+   * @decreases end - start
+   */
   while (start < end) {
     const charCode = value.charCodeAt(start)
     if (charCode !== 0x20 && charCode !== 0x09) {
@@ -109,6 +117,10 @@ const trimCookieWhitespace = (value: string): string => {
     start++
   }
 
+  /**
+   * @invariant start <= end && end <= value.length && implies(start < value.length, !(value.charCodeAt(start) === 32 || value.charCodeAt(start) === 9))
+   * @decreases end
+   */
   while (end > start) {
     const charCode = value.charCodeAt(end - 1)
     if (charCode !== 0x20 && charCode !== 0x09) {

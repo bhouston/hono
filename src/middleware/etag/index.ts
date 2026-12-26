@@ -27,6 +27,10 @@ export const RETAINED_304_HEADERS = [
   'vary',
 ]
 
+/**
+ * @ensures weak: implies(tag.startsWith('W/'), result === tag.slice(2))
+ * @ensures strong: implies(!tag.startsWith('W/'), result === tag)
+ */
 const stripWeak = (tag: string) => tag.replace(/^W\//, '')
 
 function etagMatches(etag: string, ifNoneMatch: string | null) {
