@@ -8,3 +8,6 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
   workerd: false
+
+minimumReleaseAgeExclude:
+  - '@rattlescript/core@0.0.13'
