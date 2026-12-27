@@ -3,6 +3,7 @@
  * Logger Middleware for Hono.
  */
 
+import type { uint32 } from '@rattlescript/core'
 import type { MiddlewareHandler } from '../../types'
 import { getColorEnabled } from '../../utils/color'
 
@@ -25,7 +26,14 @@ const time = (start: number) => {
   return humanize([delta < 1000 ? delta + 'ms' : Math.round(delta / 1000) + 's'])
 }
 
-const colorStatus = (status: number, colorEnabled: boolean) => {
+/**
+ * @ensures plain: implies(!colorEnabled, result === `${status}`)
+ * @ensures error: implies(colorEnabled && ((status / 100) | 0) === 5, result === `\x1b[31m${status}\x1b[0m`)
+ * @ensures warning: implies(colorEnabled && ((status / 100) | 0) === 4, result === `\x1b[33m${status}\x1b[0m`)
+ * @ensures redirect: implies(colorEnabled && ((status / 100) | 0) === 3, result === `\x1b[36m${status}\x1b[0m`)
+ * @ensures success: implies(colorEnabled && ((status / 100) | 0) === 2, result === `\x1b[32m${status}\x1b[0m`)
+ */
+const colorStatus = (status: uint32, colorEnabled: boolean) => {
   if (colorEnabled) {
     switch ((status / 100) | 0) {
       case 5: // red = error

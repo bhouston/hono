@@ -17,6 +17,10 @@ import { Trie } from './trie'
 
 type HandlerWithMetadata<T> = [T, string] // [handler, path]
 
+/**
+ * @requires keys.length > 0
+ * @ensures result === (keys[keys.length - 1] === ONLY_WILDCARD_REG_EXP_STR || keys[keys.length - 1] === TAIL_WILDCARD_REG_EXP_STR)
+ */
 function endsWithWildcard(keys: string[]): boolean {
   const tail = keys[keys.length - 1]
   return tail === ONLY_WILDCARD_REG_EXP_STR || tail === TAIL_WILDCARD_REG_EXP_STR

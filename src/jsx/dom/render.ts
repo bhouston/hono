@@ -119,6 +119,10 @@ type SignalBinding = [
 ]
 const signalBindingMap: WeakMap<Element, Record<string, SignalBinding>> = new WeakMap()
 
+/**
+ * @ensures empty: implies(value === null || value === undefined || typeof value === 'boolean', result === '')
+ * @ensures text: implies(typeof value === 'string', result === value)
+ */
 const signalToText = (value: unknown): string =>
   value === null || value === undefined || typeof value === 'boolean' ? '' : `${value}`
 

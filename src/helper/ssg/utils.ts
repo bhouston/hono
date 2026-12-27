@@ -7,6 +7,7 @@ import { findTargetHandler, isMiddleware } from '../../utils/handler'
  * Get dirname
  * @param path File Path
  * @returns Parent dir path
+ * @ensures none: implies(!path.includes('/') && !path.includes('\\'), result === '')
  */
 export const dirname = (path: string): string => {
   const separatedPath = path.split(/[\/\\]/)
