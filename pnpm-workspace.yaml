@@ -10,5 +10,5 @@ allowBuilds:
   workerd: false
 
 minimumReleaseAgeExclude:
-  - 'verifyscript@0.0.19'
-  - '@verifyscript/core@0.0.19'
+  - 'verifyscript@0.0.20'
+  - '@verifyscript/core@0.0.20'
