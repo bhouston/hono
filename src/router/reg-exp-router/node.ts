@@ -1,4 +1,4 @@
-import type { int } from '@rattlescript/core'
+import type { int } from '@verifyscript/core'
 import { createNullObject } from '../utils'
 
 export const LABEL_REG_EXP_STR = '[^/]+'

@@ -1,4 +1,4 @@
-import type { int } from '@rattlescript/core'
+import type { int } from '@verifyscript/core'
 import type { Context } from '../../context'
 import { parseAccept } from '../../utils/accept'
 import type { AcceptHeader } from '../../utils/headers'

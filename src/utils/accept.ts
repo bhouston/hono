@@ -1,4 +1,4 @@
-import type { int } from '@rattlescript/core'
+import type { int } from '@verifyscript/core'
 export interface Accept {
   type: string
   params: Record<string, string>

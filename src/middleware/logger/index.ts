@@ -3,7 +3,7 @@
  * Logger Middleware for Hono.
  */
 
-import type { uint32 } from '@rattlescript/core'
+import type { uint32 } from '@verifyscript/core'
 import type { MiddlewareHandler } from '../../types'
 import { getColorEnabled } from '../../utils/color'
 

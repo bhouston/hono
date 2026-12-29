@@ -10,4 +10,5 @@ allowBuilds:
   workerd: false
 
 minimumReleaseAgeExclude:
-  - '@rattlescript/core@0.0.13'
+  - 'verifyscript@0.0.19'
+  - '@verifyscript/core@0.0.19'

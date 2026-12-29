@@ -1,4 +1,4 @@
-import type { int } from '@rattlescript/core'
+import type { int } from '@verifyscript/core'
 import type { Context } from '../context'
 import { HTTPException } from '../http-exception'
 import { GET_MATCH_RESULT } from '../request/constants'
