@@ -348,7 +348,7 @@
   ],
   "devDependencies": {
     "@hono/node-server": "^2.0.12",
-    "@verifyscript/core": "0.0.20",
+    "@verifyscript/core": "0.0.21",
     "@types/jsdom": "^21.1.7",
     "@types/node": "^24.3.0",
     "@types/ws": "^8.18.1",
@@ -370,7 +370,7 @@
     "wrangler": "4.107.0",
     "ws": "^8.21.0",
     "zod": "^3.23.8",
-    "verifyscript": "0.0.20"
+    "verifyscript": "0.0.21"
   },
   "packageManager": "pnpm@12.6.0",
   "engines": {

@@ -182,8 +182,8 @@ importers:
         specifier: 7.0.0-dev.20260210.1
         version: 7.0.0-dev.20260210.1
       '@verifyscript/core':
-        specifier: 0.0.20
-        version: 0.0.20
+        specifier: 0.0.21
+        version: 0.0.21
       '@vitest/coverage-v8':
         specifier: 5.0.1
         version: 5.0.1(@vitest/browser@5.0.1)(vitest@5.0.1)
@@ -218,8 +218,8 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
       verifyscript:
-        specifier: 0.0.20
-        version: 0.0.20
+        specifier: 0.0.21
+        version: 0.0.21
       vite-plugin-fastly-js-compute:
         specifier: ^0.4.2
         version: 0.4.2(@types/node@24.13.6)(lightningcss@1.33.0)(typescript@6.0.3)
@@ -2809,8 +2809,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@verifyscript/core@0.0.20':
-    resolution: {integrity: sha512-p9Z/JumK6dkzoC0ePl/8aXttX5+G3ovxOhrcTG/r4KmlrK/BNC2KZQJIgT97/a5cWzOIfHiQfpI07Z/XHhiEAQ==}
+  '@verifyscript/core@0.0.21':
+    resolution: {integrity: sha512-AAo5XRywQDIse1st0ne22aIRPuZ0jXMoQLpwzFDuy5tRtKt7gO/Er05X2nZ2HRkKXLXBjEr8TZLY2N2GanSrQw==}
     engines: {node: '>=22.12'}
 
   '@vitest/browser-preview@5.0.1':
@@ -5320,8 +5320,8 @@ packages:
     resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  verifyscript@0.0.20:
-    resolution: {integrity: sha512-tDZoQwQD4+W4U2gHtMB50Tvv/PUdeHH7b/DcjSXRtThpAswUlXLS03uXpA3StYy4eU6ityTDqY7LClGo3EpizA==}
+  verifyscript@0.0.21:
+    resolution: {integrity: sha512-nrJr1YeLuDS9dmwy2Sir/a2SfKHr/12xux+4jtMCHgZxm597gPGYuXtTj5AdxrNo9NYi30d8LM+SFv7R2xq4pQ==}
     engines: {node: '>=22.12'}
     hasBin: true
 
@@ -5588,8 +5588,8 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
-  yargs-file-commands@2.1.1:
-    resolution: {integrity: sha512-vKt/Cnj0jcBlPU1zXOKmpW02yAipiWYeHauDqxY5wVKRvA2jwm9lY7FuMTULpRKikbV/l3oGtV+pfx805Q6W3w==}
+  yargs-file-commands@2.1.2:
+    resolution: {integrity: sha512-qEur7XeUt2F0UAuKsEaLu4WFx2h+EiCT8XJjNnpbK4MzhbSjO1JN8RRQItGK2MZnmKxVbY2mDs9EvD3LfzL7Sg==}
     engines: {node: '>=22'}
     peerDependencies:
       yargs: ^18.0.0
@@ -7297,7 +7297,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@verifyscript/core@0.0.20':
+  '@verifyscript/core@0.0.21':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
       refa: 0.12.1
@@ -9909,13 +9909,13 @@ snapshots:
 
   validate-npm-package-name@5.0.1: {}
 
-  verifyscript@0.0.20:
+  verifyscript@0.0.21:
     dependencies:
       '@clidoc/core': 1.1.3
       '@clidoc/yargs': 1.1.3
-      '@verifyscript/core': 0.0.20
+      '@verifyscript/core': 0.0.21
       yargs: 18.2.1
-      yargs-file-commands: 2.1.1(yargs@18.2.1)
+      yargs-file-commands: 2.1.2(yargs@18.2.1)
 
   vite-plugin-fastly-js-compute@0.4.2(@types/node@24.13.6)(lightningcss@1.33.0)(typescript@6.0.3):
     dependencies:
@@ -10174,7 +10174,7 @@ snapshots:
 
   yaml@2.9.1: {}
 
-  yargs-file-commands@2.1.1(yargs@18.2.1):
+  yargs-file-commands@2.1.2(yargs@18.2.1):
     dependencies:
       yargs: 18.2.1
 
