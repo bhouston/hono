@@ -57,6 +57,8 @@ const CHAR_CODE_PERCENT = 37
 /**
  * Distinct Remote Addr
  * @param remoteAddr Remote Addr
+ * @ensures colon: (result === 'IPv6') === remoteAddr.includes(':')
+ * @ensures empty: implies(remoteAddr === '', result === undefined)
  */
 export const distinctRemoteAddr = (remoteAddr: string): AddressType => {
   if (IPV4_REGEX.test(remoteAddr)) {
@@ -329,6 +331,8 @@ export const isIPv4MappedIPv6 = (ipv6binary: bigint): boolean => ipv6binary >> 3
  * Extract the IPv4 portion from an IPv4-mapped IPv6 address
  * @param ipv6binary binary IPv4-mapped IPv6 Address
  * @return binary IPv4 Address
+ * @ensures range: 0n <= result && result <= 0xffffffffn
+ * @ensures lowBits: result === ipv6binary - ((ipv6binary >> 32n) << 32n)
  */
 export const convertIPv4MappedIPv6ToIPv4 = (ipv6binary: bigint): bigint => ipv6binary & 0xffffffffn
 
