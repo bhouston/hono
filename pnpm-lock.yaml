@@ -182,8 +182,8 @@ importers:
         specifier: 7.0.0-dev.20260210.1
         version: 7.0.0-dev.20260210.1
       '@verifyscript/core':
-        specifier: 0.0.19
-        version: 0.0.19
+        specifier: 0.0.20
+        version: 0.0.20
       '@vitest/coverage-v8':
         specifier: 5.0.1
         version: 5.0.1(@vitest/browser@5.0.1)(vitest@5.0.1)
@@ -218,8 +218,8 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
       verifyscript:
-        specifier: 0.0.19
-        version: 0.0.19
+        specifier: 0.0.20
+        version: 0.0.20
       vite-plugin-fastly-js-compute:
         specifier: ^0.4.2
         version: 0.4.2(@types/node@24.13.6)(lightningcss@1.33.0)(typescript@6.0.3)
@@ -2809,8 +2809,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@verifyscript/core@0.0.19':
-    resolution: {integrity: sha512-IuMvtUvD9EsD4D/NNJoXJDutienL81V+mqggm8etEZG/CrKtQGnkMYVhGAx4tD48IBVoGt96ZvPPICGAHEtsYw==}
+  '@verifyscript/core@0.0.20':
+    resolution: {integrity: sha512-p9Z/JumK6dkzoC0ePl/8aXttX5+G3ovxOhrcTG/r4KmlrK/BNC2KZQJIgT97/a5cWzOIfHiQfpI07Z/XHhiEAQ==}
     engines: {node: '>=22.12'}
 
   '@vitest/browser-preview@5.0.1':
@@ -5320,8 +5320,8 @@ packages:
     resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  verifyscript@0.0.19:
-    resolution: {integrity: sha512-hRBzQ/RseUTVjcK72Jz+NYhmkRxZC7r4mEky5wqOqp2qiERaZIptgISuLmAPAeXYClgwhpUm4ZV8R3vQBkZ4mQ==}
+  verifyscript@0.0.20:
+    resolution: {integrity: sha512-tDZoQwQD4+W4U2gHtMB50Tvv/PUdeHH7b/DcjSXRtThpAswUlXLS03uXpA3StYy4eU6ityTDqY7LClGo3EpizA==}
     engines: {node: '>=22.12'}
     hasBin: true
 
@@ -7297,7 +7297,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@verifyscript/core@0.0.19':
+  '@verifyscript/core@0.0.20':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
       refa: 0.12.1
@@ -9909,11 +9909,11 @@ snapshots:
 
   validate-npm-package-name@5.0.1: {}
 
-  verifyscript@0.0.19:
+  verifyscript@0.0.20:
     dependencies:
       '@clidoc/core': 1.1.3
       '@clidoc/yargs': 1.1.3
-      '@verifyscript/core': 0.0.19
+      '@verifyscript/core': 0.0.20
       yargs: 18.2.1
       yargs-file-commands: 2.1.1(yargs@18.2.1)
 
