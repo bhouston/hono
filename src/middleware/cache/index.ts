@@ -36,6 +36,10 @@ const queryRepresentationMetadataHeaders = [
   'content-location',
 ] as const
 
+/**
+ * @ensures empty: implies(cacheControl === null || cacheControl === '', !result)
+ * @ensures skip: implies(cacheControl === 'private' || cacheControl === 'no-store' || cacheControl === 'no-cache', result)
+ */
 const shouldSkipCacheControl = (cacheControl: string | null): boolean =>
   !!cacheControl && /(?:^|,\s*)(?:private|no-(?:store|cache))(?:\s*(?:=|,|$))/i.test(cacheControl)
 

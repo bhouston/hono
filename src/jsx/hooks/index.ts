@@ -24,6 +24,10 @@ const resolvedPromiseValueMap: WeakMap<Promise<unknown>, unknown> = new WeakMap<
   unknown
 >()
 
+/**
+ * @ensures missing: implies(prevDeps === undefined || deps === undefined, result)
+ * @ensures length: implies(prevDeps !== undefined && deps !== undefined && prevDeps.length !== deps.length, result)
+ */
 const isDepsChanged = (
   prevDeps: readonly unknown[] | undefined,
   deps: readonly unknown[] | undefined

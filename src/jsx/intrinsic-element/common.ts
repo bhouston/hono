@@ -12,6 +12,9 @@ export const domRenderers: Record<string, Function> = {}
 
 export const dataPrecedenceAttr = 'data-precedence'
 
+/**
+ * @ensures stylesheet: implies(result, props.rel === 'stylesheet')
+ */
 export const isStylesheetLinkWithPrecedence = (props: Props): boolean =>
   props.rel === 'stylesheet' && 'precedence' in props
 

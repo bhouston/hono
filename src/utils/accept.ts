@@ -48,7 +48,15 @@ const ignoreTrailingWhitespace = (acceptHeader: string, startIndex: int): int =>
   return startIndex
 }
 
-const skipInvalidParam = (acceptHeader: string, startIndex: number): [number, boolean] => {
+/**
+ * @requires 0 <= startIndex
+ * @ensures semicolon: implies(result[1], 1 <= result[0] && result[0] <= acceptHeader.length && acceptHeader.charCodeAt(result[0] - 1) === 59)
+ */
+const skipInvalidParam = (acceptHeader: string, startIndex: int): [int, boolean] => {
+  /**
+   * @invariant 0 <= startIndex
+   * @decreases acceptHeader.length - startIndex
+   */
   while (startIndex < acceptHeader.length) {
     const char = acceptHeader.charCodeAt(startIndex)
     if (char === 59) {

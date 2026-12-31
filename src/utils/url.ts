@@ -5,6 +5,10 @@
 
 export type Pattern = readonly [string, string, RegExp | true] | '*'
 
+/**
+ * @ensures root: implies(path === '/', result.length === 1 && result[0] === '')
+ * @ensures single: implies(path !== '' && !path.includes('/'), result.length === 1 && result[0] === path)
+ */
 export const splitPath = (path: string): string[] => {
   const paths = path.split('/')
   if (paths[0] === '') {

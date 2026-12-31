@@ -12,6 +12,9 @@ type IsAllowedOriginHandler = (origin: string, context: Context) => boolean | Pr
 const secFetchSiteValues = ['same-origin', 'same-site', 'none', 'cross-site'] as const
 type SecFetchSite = (typeof secFetchSiteValues)[number]
 
+/**
+ * @ensures result === (value === 'same-origin' || value === 'same-site' || value === 'none' || value === 'cross-site')
+ */
 const isSecFetchSite = (value: string): value is SecFetchSite =>
   (secFetchSiteValues as readonly string[]).includes(value)
 
