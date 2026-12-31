@@ -10,6 +10,7 @@ allowBuilds:
   workerd: false
 
 minimumReleaseAgeExclude:
-  - 'verifyscript@0.0.21'
-  - '@verifyscript/core@0.0.21'
-  - yargs-file-commands@2.1.2
+  - verifyscript
+  - '@verifyscript/*'
+  - '@clidoc/*'
+  - yargs-file-commands
