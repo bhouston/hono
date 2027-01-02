@@ -38,6 +38,10 @@ type IPRestrictionRuleFunction = (addr: { addr: string; type: AddressType }) => 
 export type IPRestrictionRule = string | ((addr: { addr: string; type: AddressType }) => boolean)
 
 const IS_CIDR_NOTATION_REGEX = /\/[^/]*$/
+/**
+ * @ensures decimal: /^[0-9]{1,3}$/.test(prefix)
+ * @ensures bounded: implies(!Number.isNaN(result) && !Number.isNaN(max), result <= max)
+ */
 const parseCidrPrefix = (rule: string, prefix: string, max: number): number => {
   if (!/^[0-9]{1,3}$/.test(prefix)) {
     throw new TypeError(`Invalid rule: ${rule}`)

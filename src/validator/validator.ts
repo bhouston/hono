@@ -23,6 +23,10 @@ export type ValidationFunction<
 
 const jsonRegex = /^application\/([\w.-]+\+)?json$/i
 // Decide by the media type alone, like `parseBody()`, so that the two can never disagree on a body
+/**
+ * @ensures implies(contentType === undefined || contentType === '', result === '')
+ * @ensures implies(contentType === 'multipart/form-data' || contentType === 'application/x-www-form-urlencoded', result === contentType)
+ */
 const getMediaType = (contentType: string | undefined): string =>
   contentType ? contentType.split(';')[0].trim().toLowerCase() : ''
 

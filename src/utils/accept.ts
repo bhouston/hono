@@ -277,6 +277,11 @@ export const parseAccept = (acceptHeader: string): Accept[] => {
   return values
 }
 
+/**
+ * @ensures range: 0 <= result && result <= 1
+ * @ensures defaultQuality: implies(qVal === undefined || qVal === '', result === 1)
+ * @ensures nanToken: implies(qVal === 'NaN', result === 0)
+ */
 const parseQuality = (qVal?: string): number => {
   if (qVal === undefined) {
     return 1

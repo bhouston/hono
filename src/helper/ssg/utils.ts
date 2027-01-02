@@ -76,6 +76,10 @@ export const filterStaticGenerateRoutes = <E extends Env>(
   }, [] as FilterStaticGenerateRouteData[])
 }
 
+/**
+ * @ensures implies(!path.includes("/") && path.startsWith(":"), result)
+ * @ensures implies(path === "" || path === "/", !result)
+ */
 export const isDynamicRoute = (path: string): boolean => {
   return path.split('/').some((segment) => segment.startsWith(':') || segment.includes('*'))
 }
